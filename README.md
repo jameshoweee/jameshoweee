@@ -2,7 +2,7 @@
 
 Cryptographer and Head of Cryptography at [SandboxAQ](https://www.sandboxaq.com). I work on post-quantum cryptography: designing and implementing schemes, attacking implementations with side channels and faults, and building tools that find and fix cryptographic weaknesses in real systems.
 
-- Company lead and co-author of [SDitH](https://sdith.org), a NIST PQC signature candidate now in the 3rd round
+- Co-author of [SDitH](https://sdith.org), a NIST PQC signature candidate now in the 3rd round
 - Co-author of a forthcoming Springer textbook on post-quantum cryptography
 - Vice-Chair of ETSI Quantum-Safe Cryptography and co-creator of [Real-World PQC](https://rwpqc.org)
 
