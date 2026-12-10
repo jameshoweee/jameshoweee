@@ -20,6 +20,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -84,22 +85,58 @@ def _req(url: str, method: str = "GET", data: bytes | None = None) -> urllib.req
     return r
 
 
-def rest(path: str):
+class RateLimited(SystemExit):
+    pass
+
+
+def _open(req: urllib.request.Request):
+    """urlopen with retries for GitHub's transient errors. Stops the whole run on
+    a rate limit rather than carrying on with missing data (which would push
+    cards with lower numbers)."""
+    for attempt in range(5):
+        try:
+            return urllib.request.urlopen(req, timeout=60)
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")
+            limited = (e.headers.get("X-RateLimit-Remaining") == "0"
+                       or "rate limit" in body.lower())
+            if e.code in (403, 429) and limited:
+                if e.headers.get("Retry-After") and attempt < 4:  # secondary limit: short wait
+                    time.sleep(int(e.headers["Retry-After"]) + 1)
+                    continue
+                reset = e.headers.get("X-RateLimit-Reset")
+                when = time.strftime("%H:%M", time.localtime(int(reset))) if reset else "later"
+                raise RateLimited(f"GitHub rate limit reached; try again after {when}. Nothing pushed.")
+            if e.code in (500, 502, 503, 504) and attempt < 4:
+                time.sleep(2 ** attempt * 3)
+                continue
+            e.body = body
+            raise
+        except urllib.error.URLError:
+            if attempt < 4:
+                time.sleep(2 ** attempt * 3)
+                continue
+            raise
+
+
+def rest(path: str, paginate: bool = True):
     """GET a REST endpoint, following Link pagination. Returns list or dict."""
     url = path if path.startswith("http") else f"{API}{path}"
     out = []
     while url:
         try:
-            with urllib.request.urlopen(_req(url)) as resp:
+            with _open(_req(url)) as resp:
                 body = json.loads(resp.read().decode())
                 link = resp.headers.get("Link", "")
         except urllib.error.HTTPError as e:
-            if e.code in (403, 409):  # empty repo / rate detail
+            if e.code in (403, 404, 409):  # empty repo, or access blocked (e.g. SSO) for this repo
                 return out or []
             raise
         if not isinstance(body, list):
             return body
         out.extend(body)
+        if not paginate:
+            return out
         url = ""
         for part in link.split(","):
             if 'rel="next"' in part:
@@ -109,14 +146,14 @@ def rest(path: str):
 
 def graphql(query: str) -> dict:
     data = json.dumps({"query": query}).encode()
-    with urllib.request.urlopen(_req(f"{API}/graphql", "POST", data)) as resp:
+    with _open(_req(f"{API}/graphql", "POST", data)) as resp:
         return json.loads(resp.read().decode())["data"]
 
 
 def search_count(q: str) -> int:
     import urllib.parse
     url = f"{API}/search/issues?q={urllib.parse.quote(q)}&per_page=1"
-    with urllib.request.urlopen(_req(url)) as resp:
+    with _open(_req(url)) as resp:
         return json.loads(resp.read().decode())["total_count"]
 
 
@@ -148,7 +185,8 @@ def gather_stats(created_year: int, repo_count: int) -> dict:
 
 
 def _authored(full_name: str) -> bool:
-    commits = rest(f"/repos/{full_name}/commits?author={USER}&per_page=1")
+    # One request: only need to know whether there's at least one commit.
+    commits = rest(f"/repos/{full_name}/commits?author={USER}&per_page=1", paginate=False)
     return isinstance(commits, list) and len(commits) >= 1
 
 
@@ -159,7 +197,7 @@ def gather_authored() -> list[str]:
         "/user/repos?per_page=100&affiliation=owner,collaborator,organization_member"
     )
     names = [r["full_name"] for r in repos if r["full_name"] not in EXCLUDE_REPOS]
-    with ThreadPoolExecutor(max_workers=16) as ex:
+    with ThreadPoolExecutor(max_workers=6) as ex:
         mine = [n for n, ok in zip(names, ex.map(_authored, names)) if ok]
     print(f"  authored commits in {len(mine)}/{len(names)} accessible repos")
     return mine
@@ -184,7 +222,7 @@ def gather_repo_count(created_year: int, mine: list[str]) -> int:
 
 
 def gather_languages(mine: list[str]) -> list[tuple[str, float]]:
-    with ThreadPoolExecutor(max_workers=16) as ex:
+    with ThreadPoolExecutor(max_workers=6) as ex:
         per_repo = list(ex.map(lambda n: rest(f"/repos/{n}/languages"), mine))
 
     totals: dict[str, int] = {}
