@@ -8,24 +8,24 @@
   <rect x="0.5" y="0.5" rx="4.5" width="519" height="279" fill="#1a1b27" stroke="#444" stroke-opacity="1"/>
   <text x="25" y="35" class="header">Most Used Languages</text>
 
-  <path d="M 150.0 50.0 A 90 90 0 0 1 236.8 163.7 L 203.1 154.5 A 55 55 0 0 0 150.0 85.0 Z" fill="#3572A5" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 236.8 163.7 A 90 90 0 0 1 125.1 226.5 L 134.8 192.9 A 55 55 0 0 0 203.1 154.5 Z" fill="#555555" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 125.1 226.5 A 90 90 0 0 1 64.3 167.6 L 97.6 156.9 A 55 55 0 0 0 134.8 192.9 Z" fill="#3178c6" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 64.3 167.6 A 90 90 0 0 1 60.6 129.7 L 95.4 133.7 A 55 55 0 0 0 97.6 156.9 Z" fill="#00ADD8" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 60.6 129.7 A 90 90 0 0 1 67.3 104.4 L 99.5 118.2 A 55 55 0 0 0 95.4 133.7 Z" fill="#f34b7d" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 67.3 104.4 A 90 90 0 0 1 75.2 89.9 L 104.3 109.4 A 55 55 0 0 0 99.5 118.2 Z" fill="#dea584" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 75.2 89.9 A 90 90 0 0 1 84.9 77.8 L 110.2 102.0 A 55 55 0 0 0 104.3 109.4 Z" fill="#A97BFF" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 84.9 77.8 A 90 90 0 0 1 94.9 68.8 L 116.4 96.5 A 55 55 0 0 0 110.2 102.0 Z" fill="#3be133" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 94.9 68.8 A 90 90 0 0 1 104.1 62.6 L 121.9 92.7 A 55 55 0 0 0 116.4 96.5 Z" fill="#b2b7f8" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 104.1 62.6 A 90 90 0 0 1 113.1 57.9 L 127.5 89.8 A 55 55 0 0 0 121.9 92.7 Z" fill="#e34c26" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 113.1 57.9 A 90 90 0 0 1 119.5 55.3 L 131.4 88.2 A 55 55 0 0 0 127.5 89.8 Z" fill="#DA5B0B" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 119.5 55.3 A 90 90 0 0 1 125.6 53.4 L 135.1 87.1 A 55 55 0 0 0 131.4 88.2 Z" fill="#76d275" stroke="#1a1b27" stroke-width="1.5"/>
-  <path d="M 125.6 53.4 A 90 90 0 0 1 150.0 50.0 L 150.0 85.0 A 55 55 0 0 0 135.1 87.1 Z" fill="#666666" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 150.0 50.0 A 90 90 0 0 1 236.9 163.6 L 203.1 154.4 A 55 55 0 0 0 150.0 85.0 Z" fill="#3572A5" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 236.9 163.6 A 90 90 0 0 1 125.2 226.5 L 134.9 192.9 A 55 55 0 0 0 203.1 154.4 Z" fill="#555555" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 125.2 226.5 A 90 90 0 0 1 64.4 167.7 L 97.7 156.9 A 55 55 0 0 0 134.9 192.9 Z" fill="#3178c6" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 64.4 167.7 A 90 90 0 0 1 60.6 129.8 L 95.4 133.8 A 55 55 0 0 0 97.7 156.9 Z" fill="#00ADD8" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 60.6 129.8 A 90 90 0 0 1 67.3 104.5 L 99.5 118.3 A 55 55 0 0 0 95.4 133.8 Z" fill="#f34b7d" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 67.3 104.5 A 90 90 0 0 1 75.1 90.0 L 104.3 109.5 A 55 55 0 0 0 99.5 118.3 Z" fill="#dea584" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 75.1 90.0 A 90 90 0 0 1 84.9 77.9 L 110.2 102.0 A 55 55 0 0 0 104.3 109.5 Z" fill="#A97BFF" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 84.9 77.9 A 90 90 0 0 1 94.9 68.9 L 116.3 96.5 A 55 55 0 0 0 110.2 102.0 Z" fill="#3be133" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 94.9 68.9 A 90 90 0 0 1 104.0 62.7 L 121.9 92.7 A 55 55 0 0 0 116.3 96.5 Z" fill="#b2b7f8" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 104.0 62.7 A 90 90 0 0 1 113.0 58.0 L 127.4 89.9 A 55 55 0 0 0 121.9 92.7 Z" fill="#e34c26" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 113.0 58.0 A 90 90 0 0 1 119.4 55.4 L 131.3 88.3 A 55 55 0 0 0 127.4 89.9 Z" fill="#DA5B0B" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 119.4 55.4 A 90 90 0 0 1 125.4 53.4 L 135.0 87.1 A 55 55 0 0 0 131.3 88.3 Z" fill="#76d275" stroke="#1a1b27" stroke-width="1.5"/>
+  <path d="M 125.4 53.4 A 90 90 0 0 1 150.0 50.0 L 150.0 85.0 A 55 55 0 0 0 135.0 87.1 Z" fill="#666666" stroke="#1a1b27" stroke-width="1.5"/>
 
   <g transform="translate(280, 60)">
     <circle cx="6" cy="6" r="6" fill="#3572A5"/>
     <text x="18" y="10" class="lang-name">Python</text>
-    <text x="18" y="23" class="lang-pct">29.24%</text>
+    <text x="18" y="23" class="lang-pct">29.22%</text>
   </g>
   <g transform="translate(400, 60)">
     <circle cx="6" cy="6" r="6" fill="#555555"/>
@@ -35,12 +35,12 @@
   <g transform="translate(280, 88)">
     <circle cx="6" cy="6" r="6" fill="#3178c6"/>
     <text x="18" y="10" class="lang-name">TypeScript</text>
-    <text x="18" y="23" class="lang-pct">15.58%</text>
+    <text x="18" y="23" class="lang-pct">15.59%</text>
   </g>
   <g transform="translate(400, 88)">
     <circle cx="6" cy="6" r="6" fill="#00ADD8"/>
     <text x="18" y="10" class="lang-name">Go</text>
-    <text x="18" y="23" class="lang-pct">6.79%</text>
+    <text x="18" y="23" class="lang-pct">6.78%</text>
   </g>
   <g transform="translate(280, 116)">
     <circle cx="6" cy="6" r="6" fill="#f34b7d"/>
@@ -85,7 +85,7 @@
   <g transform="translate(280, 228)">
     <circle cx="6" cy="6" r="6" fill="#666666"/>
     <text x="18" y="10" class="lang-name">Other</text>
-    <text x="18" y="23" class="lang-pct">4.38%</text>
+    <text x="18" y="23" class="lang-pct">4.40%</text>
   </g>
 
   <text x="25" y="268" class="note">Updated 2026-12-10 (excludes TeX)</text>
